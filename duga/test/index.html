@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test razine · Duga</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?11">
+<style>
+.tt{position:sticky;top:0;background:#fff;z-index:5}.tt .in{max-width:760px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:6px;width:0;background:linear-gradient(90deg,#e63c3c,#e4883a,#f6d31c,#4cb04b,#4cb5c3,#327ba3,#4b58a3) 0 0/min(100vw,1400px) 100%;transition:.4s}
+.cnt{color:var(--ink2);font-size:16px}
+main{max-width:760px;margin:0 auto;padding:70px 24px 110px}
+h1{font-size:clamp(44px,7vw,78px);margin-bottom:24px}.lead{font-size:20px;color:var(--ink2);max-width:32em}
+.card{margin-top:40px}label{display:block;font-weight:600;margin:20px 0 7px}
+input{width:100%;border:1.5px solid #c9ccd0;border-radius:12px;padding:15px 17px;font:inherit;color:var(--ink);background:#fff}input:focus{border-color:var(--ink);outline:none}
+.q{border-top:1px solid var(--line);padding:34px 0}.q .n{color:var(--ink2);font-size:16px}.q p{font-family:var(--h);font-size:29px;font-weight:700;letter-spacing:-.01em;line-height:1.25;margin:4px 0 18px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}.opts button{border:1.5px solid #c9ccd0;background:#fff;border-radius:99px;padding:12px 22px}.opts button:hover{border-color:var(--ink)}.opts button.on{background:var(--ind);color:#fff;border-color:var(--ind)}
+.btn{margin-top:32px;background:var(--ind);color:#fff;border:0;border-radius:99px;font-weight:600;padding:19px 32px}.btn:hover{background:var(--ink)}.btn:disabled{background:#c9ccd0;cursor:default}
+.small{font-size:15px;color:var(--ink2);margin-top:18px}
+.res{position:relative}.big{font-family:var(--h);font-size:clamp(150px,30vw,260px);font-weight:800;line-height:.8;letter-spacing:-.03em;color:var(--ind);margin-bottom:34px;font-variant-numeric:lining-nums}
+#quiz,#done{display:none}
+.tt .r{display:flex;gap:26px;align-items:center;font-size:19px}.lang{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 8px;border:0}.lang legend{font-weight:700;margin-bottom:12px}.lang button{border:1.5px solid #c9ccd0;background:#fff;border-radius:99px;padding:10px 20px}.lang button:hover{border-color:var(--ink)}.lang button[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}.end{display:flex;flex-wrap:wrap;gap:22px 30px;align-items:center;margin-top:36px}label small{font-weight:400;color:var(--ink2);font-size:inherit}@media(max-width:600px){.tt .r{gap:16px;font-size:17px}.cnt{font-size:15px}}</style>
+</head>
+<body>
+<div class="tt"><div class="in"><a class="logo" href="../" aria-label="Duga, naslovnica"><img src="../logo.jpg" alt="Duga, tečajevi stranih jezika"></a><div class="r"><span class="cnt" id="cnt"></span><a class="l" id="home" href="../"></a></div></div><div class="bar"><i id="bar"></i></div></div>
+<main>
+  <section id="intro">
+    <h1 data-t="h"></h1>
+    <p class="lead" data-t="lead"></p>
+    <fieldset class="lang"><legend data-t="lang"></legend><div id="lang" style="display:contents"></div></fieldset>
+    <div class="card">
+      <label for="ime" data-t="ime"></label><input type="text" id="ime" autocomplete="name">
+      <label for="mail">E-mail</label><input type="email" id="mail" autocomplete="email">
+      <label for="tv"><span data-t="tv"></span> <small data-t="opt"></small></label><input type="text" id="tv" autocomplete="organization">
+      <button class="btn" id="go" disabled data-t="go"></button>
+      <p class="small" data-t="note"></p>
+    </div>
+  </section>
+  <section id="quiz"></section>
+  <section id="done" class="res">
+    <div class="big" id="lvl"></div>
+    <h1 style="font-size:44px" id="lvlt"></h1>
+    <p class="lead" id="msg"></p>
+    <div class="end"><a class="b" id="book"></a><a class="l" id="back" href="../"></a><a class="l" id="again" href="./"></a></div>
+  </section>
+</main>
+<script src="pitanja.js?11"></script>
+<script>
+const API='https://ivan-kukoleca-automation.app.n8n.cloud/webhook/duga-test';
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s),L=['A1','A2','B1','B2'];
+const HR={h:'Koliko već znate?',lead:'16 kratkih pitanja, oko 10 minuta. Ne brinite ako nešto ne znate: test služi samo da Vas smjestimo u pravu grupu.',lang:'Odaberite jezik',ime:'Ime i prezime',tv:'Tvrtka',opt:'(ako učite preko tvrtke)',go:'Započni test',note:'Rezultat vidite odmah, a dobije ga i škola. Podatke koristimo samo za organizaciju tečaja.',home:'Početna',pick:'Odaberite točan odgovor',fin:'Završi test',book:'Upišite razredbeni test',back:'Natrag na početnu',again:'Test za drugi jezik',ok:'Hvala! Rezultat je poslan školi. Usmeni dio provjeravamo na besplatnom razredbenom testu.',send:'Šaljem rezultat školi…',err:'Rezultat nije poslan školi. Javite nam ga na info@duga-skola.com ili 01 2319 661.',A1:'Početna razina',A2:'Osnovna komunikacija',B1:'Samostalna komunikacija',B2:'Tečna komunikacija'};
+const EN={h:'How much Croatian do you know?',lead:'16 short questions, about 10 minutes. Don’t worry if you get stuck: the test only helps us find the right group for you.',lang:'Odaberite jezik / Choose a language',ime:'Full name',tv:'Company',opt:'(if your employer is sending you)',go:'Start the test',note:'You see the result right away, and so does the school. We use your details only to organise your course.',home:'Home',pick:'Choose the correct answer',fin:'Finish the test',book:'Book a placement test',back:'Back to home',again:'Test another language',ok:'Thank you! Your result was sent to the school. We check your speaking at the free placement test.',send:'Sending your result to the school…',err:'Your result was not sent. Please write to info@duga-skola.com or call +385 1 2319 661.',A1:'Beginner',A2:'Basic communication',B1:'Independent communication',B2:'Fluent communication'};
+const p=new URLSearchParams(location.search);let j=TEST[p.get('j')]?p.get('j'):'de',S,Q,ans;
+if(p.get('t'))$('#tv').value=p.get('t').slice(0,80);
+$('#lang').innerHTML=Object.entries(TEST).map(([k,v])=>'<button type="button" data-k="'+k+'">'+v[0]+'</button>').join('');
+function ui(){S=j==='hr'?EN:HR;document.documentElement.lang=j==='hr'?'en':'hr';$$('[data-t]').forEach(e=>e.textContent=S[e.dataset.t]);$('#home').textContent=S.home;$('#cnt').textContent='';$$('#lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===j))}
+$$('#lang button').forEach(b=>b.onclick=()=>{j=b.dataset.k;ui()});ui();
+const ok=()=>{$('#go').disabled=!($('#ime').value.trim().split(/\s+/).length>1&&/^\S+@\S+\.\S+$/.test($('#mail').value.trim()))};
+['#ime','#mail'].forEach(s=>$(s).addEventListener('input',ok));ok();
+$('#go').onclick=()=>{
+  Q=TEST[j][1].split('\n').map((r,i)=>{const a=r.split('|'),n=+a[4];return{l:L[i>>2],q:a[0],o:[0,1,2].map(x=>({t:a[x+1],ok:x===n})).sort(()=>Math.random()-.5)}});ans=Q.map(()=>null);
+  $('#intro').style.display='none';const z=$('#quiz');z.style.display='block';
+  z.innerHTML='<h1>'+S.pick+'</h1>'+Q.map((q,i)=>'<div class="q"><span class="n">'+(i+1)+'.</span><p lang="'+j+'">'+q.q+'</p><div class="opts" lang="'+j+'">'+q.o.map((o,x)=>'<button type="button" aria-pressed="false" data-i="'+i+'" data-j="'+x+'">'+o.t+'</button>').join('')+'</div></div>').join('')+'<button class="btn" id="fin" disabled>'+S.fin+'</button>';
+  $('#cnt').textContent='0 / 16';
+  z.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[i]=+b.dataset.j;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)});
+    const n=ans.filter(a=>a!==null).length;$('#bar').style.width=n/16*100+'%';$('#cnt').textContent=n+' / 16';$('#fin').disabled=n<16});
+  $('#fin').onclick=fin;scrollTo({top:0,behavior:'instant'})};
+async function fin(){
+  const po=L.map(l=>Q.reduce((s,q,i)=>s+(q.l===l&&q.o[ans[i]].ok?1:0),0));let lv='A1';for(let k=0;k<4;k++){if(po[k]>=3)lv=L[k];else break}
+  $('#quiz').style.display='none';$('#done').style.display='block';$('#lvl').textContent=lv;$('#lvlt').textContent=S[lv];$('#msg').textContent=S.send;
+  $('#book').textContent=S.book;$('#back').textContent=S.back;$('#again').textContent=S.again;
+  $('#book').href=(j==='hr'?'../croatian/':'../')+'?j='+encodeURIComponent(j==='hr'?'Croatian':TEST[j][0].toLowerCase())+'&r='+lv+'#test';
+  scrollTo({top:0,behavior:'instant'});let r;
+  try{r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({ime:$('#ime').value.trim(),email:$('#mail').value.trim(),tvrtka:$('#tv').value.trim(),jezik:TEST[j][0],razina:lv,bodovi:po.reduce((a,b)=>a+b,0),poRazini:po})})}catch(e){}
+  $('#msg').textContent=r&&r.ok?S.ok:S.err}
+</script>
+</body>
+</html>
